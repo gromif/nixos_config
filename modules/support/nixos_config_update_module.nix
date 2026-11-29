@@ -45,7 +45,7 @@ in
     systemd.services.${_serviceName} = {
       description = "Update and rebuild NixOS configuration";
       startLimitIntervalSec = 600;
-      startLimitBurst = 5;
+      startLimitBurst = 3;
 
       serviceConfig = {
         Type = "oneshot";
@@ -53,7 +53,7 @@ in
 
         Restart = "on-failure";
         RestartSec = "15min";
-        TimeoutStartSec = "5min";
+        TimeoutStartSec = "30min";
       };
     };
 
