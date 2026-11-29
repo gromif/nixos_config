@@ -14,6 +14,7 @@ let
     name = _serviceName;
     runtimeInputs = with pkgs; [
       git
+      openssh
       nixos-rebuild-ng
       hostname
     ];
@@ -43,6 +44,8 @@ in
   config = mkIf _cfg.enable {
     systemd.services.${_serviceName} = {
       description = "Update and rebuild NixOS configuration";
+      startLimitIntervalSec = "10min";
+      startLimitBurst = 5;
 
       serviceConfig = {
         Type = "oneshot";
@@ -51,9 +54,6 @@ in
         Restart = "on-failure";
         RestartSec = "15min";
         TimeoutStartSec = "5min";
-
-        StartLimitIntervalSec = "1h";
-        StartLimitBurst = 12;
       };
     };
 
@@ -61,7 +61,7 @@ in
       wantedBy = [ "timers.target" ];
 
       timerConfig = {
-        OnCalendar = "daily";
+        OnCalendar = "16:00";
         RandomizedDelaySec = "30min";
         Persistent = true;
       };
