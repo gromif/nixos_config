@@ -11,8 +11,7 @@
     ./lanzaboote.nix
     ./crypttab.nix
     ./vfio.nix
-
-    ./openrgb
+    ./rgb.nix
   ];
 
   boot = {
