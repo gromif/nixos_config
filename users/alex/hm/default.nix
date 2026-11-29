@@ -58,6 +58,9 @@ in
     kitty = {
       enable = true;
       enableGitIntegration = true;
+      extraConfig = ''
+        scrollback_lines 20000
+      '';
       font = {
         name = "0xProto Nerd Font";
         size = 12;
