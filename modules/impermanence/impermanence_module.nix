@@ -56,6 +56,7 @@ in
         } # User settings
         "/var/lib/bluetooth"
         "/var/lib/nixos"
+        "/var/lib/systemd/timers" # Persist Timer last runs
         #"/var/lib/systemd/coredump"
         "/var/lib/power-profiles-daemon"
         {
