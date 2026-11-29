@@ -105,7 +105,7 @@ in
       '';
     })
     (mkIf cfg.qemu.enable {
-      environment.systemPackages = [ pkgs.qemu ];
+      environment.systemPackages = [ pkgs.qemu_kvm ];
     })
   ];
 }
