@@ -19,5 +19,9 @@ with lib;
     security = {
       protectKernelImage = true; # Prevent replacing the running kernel
     };
+
+    systemd.tmpfiles.settings."10-common_security" = {
+      "/etc/nixos".Z.mode = "0700"; # Force root-only permissions to the config
+    };
   };
 }
