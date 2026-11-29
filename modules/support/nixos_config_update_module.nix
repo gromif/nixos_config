@@ -44,7 +44,7 @@ in
   config = mkIf _cfg.enable {
     systemd.services.${_serviceName} = {
       description = "Update and rebuild NixOS configuration";
-      startLimitIntervalSec = "10min";
+      startLimitIntervalSec = 600;
       startLimitBurst = 5;
 
       serviceConfig = {
