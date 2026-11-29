@@ -61,7 +61,7 @@ in
       wantedBy = [ "timers.target" ];
 
       timerConfig = {
-        OnCalendar = "16:00";
+        OnCalendar = "daily";
         RandomizedDelaySec = "30min";
         Persistent = true;
       };
