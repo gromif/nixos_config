@@ -99,7 +99,6 @@ in
     gnome-extension-manager
     refine
     gnome-tweaks
-    openrgb-with-all-plugins
     dconf-editor
     papers
 
