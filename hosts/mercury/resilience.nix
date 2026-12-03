@@ -12,7 +12,6 @@ in
   # Allow login during initrd, in case it hangs.
   boot.initrd = {
     systemd = {
-      enable = true;
       network.enable = true;
     };
     availableKernelModules = [ "e1000e" ];
