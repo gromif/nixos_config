@@ -45,9 +45,7 @@ in
     nixfiles = {
       system = {
         console = {
-          customisation = {
-            kmscon.enable = true;
-          };
+          kmscon.enable = true;
         };
       };
       boot = {

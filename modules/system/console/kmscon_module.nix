@@ -8,17 +8,15 @@
 with lib;
 
 let
-  cfg = config.nixfiles.system.console.customisation;
+  cfg = config.nixfiles.system.console.kmscon;
 in
 {
-  options.nixfiles.system.console.customisation = {
-    kmscon = {
-      enable = mkEnableOption "KMScon";
-    };
+  options.nixfiles.system.console.kmscon = {
+    enable = mkEnableOption "KMScon";
   };
 
   config = mkMerge [
-    (mkIf cfg.kmscon.enable {
+    (mkIf cfg.enable {
       services.kmscon = {
         enable = true;
         config = {
