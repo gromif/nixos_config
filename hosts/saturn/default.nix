@@ -1,6 +1,9 @@
 {
+  lib,
   ...
 }:
+
+with lib;
 
 {
   imports = [
@@ -20,6 +23,7 @@
       stateVersion = "25.11";
     };
     support.config-update.enable = true;
+    de.gnome.services.theme-changer.enable = mkForce false;
     network.hostName = baseNameOf ./.;
     hardware = {
       graphics = {
