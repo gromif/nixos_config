@@ -54,9 +54,9 @@ in
         size = 11;
       };
       autoThemeFiles = {
-        light = "GitHub_Light";
-        dark = "OneDark";
-        noPreference = "OneDark";
+        light = "adwaita_dark";
+        dark = "adwaita_dark";
+        noPreference = "GitHub_Light";
       };
     };
   };
