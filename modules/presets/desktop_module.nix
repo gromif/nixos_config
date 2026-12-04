@@ -54,7 +54,6 @@ in
           # nullfsvfs.enable = true;
         };
         bootvine.enable = true;
-        plymouth.enable = false;
       };
       network.networkmanager.useSecureDNS = true;
       sound.backend = "pipewire";
