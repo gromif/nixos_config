@@ -9,7 +9,8 @@ let
     builtins.filter (f: lib.hasSuffix "_module.nix" f) (
       (lsr ./modules) ++ (lsr ./secrets) ++ (lsr ./users)
     )
-    ++ builtins.filter (f: hasSuffix "secrets.nix" f) ((lsr ./secrets));
+    ++ builtins.filter (f: hasSuffix ".nix" f) (lsr ./overlays)
+    ++ builtins.filter (f: hasSuffix "secrets.nix" f) (lsr ./secrets);
   aliases = [
     (lib.mkAliasOptionModule [ "nixfiles" "system" "stateVersion" ] [ "system" "stateVersion" ])
   ];
