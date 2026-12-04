@@ -26,6 +26,10 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
+    bootvine = {
+      url = "git+https://codeberg.org/wvhulle/bootvine";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     nixos-avf = {
       url = "github:yvt/nixos-avf/android-17";
@@ -43,6 +47,7 @@
       sops-nix-unstable,
       home-manager-stable,
       home-manager-unstable,
+      bootvine,
       nixos-avf,
     }:
     let
@@ -55,6 +60,7 @@
         impermanence.nixosModules.impermanence
         sops-nix-unstable.nixosModules.sops
         home-manager-unstable.nixosModules.home-manager
+        bootvine.nixosModules.bootvine
         ./nixfiles.nix
       ];
       mercuryModules = sharedModules ++ [

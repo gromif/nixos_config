@@ -44,13 +44,18 @@ in
       ++ _pkgs-compression;
     nixfiles = {
       system = {
-        shell.console.optimalSettings = true;
+        console = {
+          customisation = {
+            kmscon.enable = true;
+          };
+        };
       };
       boot = {
         kernelModules = {
           # v4l2loopback.enable = true;
           # nullfsvfs.enable = true;
         };
+        bootvine.enable = true;
         plymouth.enable = false;
       };
       network.networkmanager.useSecureDNS = true;
