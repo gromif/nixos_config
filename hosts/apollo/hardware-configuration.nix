@@ -37,7 +37,7 @@
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/12CE-A600";
+    device = "/dev/disk/by-uuid/95BC-872F";
     fsType = "vfat";
     options = [
       "nodev"
@@ -102,7 +102,7 @@
   };
 
   boot.initrd.luks.devices."crypto-apollo".device =
-    "/dev/disk/by-uuid/34019df5-2e72-4c07-aa50-6551dde347ec";
+    "/dev/disk/by-uuid/6e225f82-c97e-42c0-b66c-829a83dea7cf";
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
   # (the default) this is the recommended approach. When using systemd-networkd it's
