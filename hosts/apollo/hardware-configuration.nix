@@ -4,7 +4,6 @@
 {
   config,
   lib,
-  pkgs,
   modulesPath,
   ...
 }:
@@ -50,7 +49,7 @@
   };
 
   fileSystems."/nix" = {
-    device = "/dev/mapper/crypted";
+    device = "/dev/mapper/crypto-apollo";
     fsType = "btrfs";
     options = [
       "subvol=nix"
@@ -59,31 +58,31 @@
   };
 
   fileSystems."/nix/state/etc" = {
-    device = "/dev/mapper/crypted";
+    device = "/dev/mapper/crypto-apollo";
     fsType = "btrfs";
     options = [ "subvol=etc" ];
   };
 
   fileSystems."/nix/state/home/alex" = {
-    device = "/dev/mapper/crypted";
+    device = "/dev/mapper/crypto-apollo";
     fsType = "btrfs";
     options = [ "subvol=home/alex" ];
   };
 
   fileSystems."/nix/state/root" = {
-    device = "/dev/mapper/crypted";
+    device = "/dev/mapper/crypto-apollo";
     fsType = "btrfs";
     options = [ "subvol=root" ];
   };
 
   fileSystems."/nix/state/var" = {
-    device = "/dev/mapper/crypted";
+    device = "/dev/mapper/crypto-apollo";
     fsType = "btrfs";
     options = [ "subvol=var" ];
   };
 
   fileSystems."/nix/state/var/log" = {
-    device = "/dev/mapper/crypted";
+    device = "/dev/mapper/crypto-apollo";
     fsType = "btrfs";
     options = [ "subvol=var/log" ];
   };
@@ -102,9 +101,7 @@
     ];
   };
 
-  swapDevices = [ ];
-
-  boot.initrd.luks.devices."crypted".device =
+  boot.initrd.luks.devices."crypto-apollo".device =
     "/dev/disk/by-uuid/34019df5-2e72-4c07-aa50-6551dde347ec";
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking

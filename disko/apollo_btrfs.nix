@@ -26,7 +26,7 @@ in
           type = "gpt";
           partitions = {
             ESP = {
-              size = "200M";
+              size = "2048M";
               type = "EF00";
               content = {
                 type = "filesystem";
@@ -45,7 +45,7 @@ in
               size = "100%";
               content = {
                 type = "luks";
-                name = "crypted";
+                name = "crypto-apollo";
                 # disable settings.keyFile if you want to use interactive password entry
                 #passwordFile = "/tmp/secret.key"; # Interactive
                 settings = {
