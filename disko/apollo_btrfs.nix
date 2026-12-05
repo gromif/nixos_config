@@ -69,12 +69,6 @@ in
                         "noatime"
                       ];
                     };
-                    "/home/nicklor" = {
-                      mountpoint = "${persist}/home/nicklor";
-                      mountOptions = [
-                        "noatime"
-                      ];
-                    };
                     "/etc" = {
                       mountpoint = "${persist}/etc";
                       mountOptions = [
