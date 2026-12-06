@@ -34,6 +34,7 @@ with lib;
       "luks/drive_a" = { };
       "luks/drive_m" = { };
       "luks/drive_f" = { };
+      "luks/drive_e" = { };
       "luks/usb_a" = { };
       "luks/usb_apacer_red" = { };
       "luks/usb_GFD_8GB" = { };

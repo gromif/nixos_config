@@ -101,6 +101,20 @@
     ];
   };
 
+  fileSystems."/mnt/drive_e" = {
+    device = "/dev/mapper/crypto-drive-e";
+    fsType = "btrfs";
+    options = [
+      "nofail"
+      "relatime"
+      "compress=zstd:1"
+      "x-gvfs-name=Drive%20E"
+      "x-gvfs-show"
+      "noauto"
+      "x-systemd.automount"
+    ];
+  };
+
   boot.initrd.luks.devices."crypto-apollo".device =
     "/dev/disk/by-uuid/6e225f82-c97e-42c0-b66c-829a83dea7cf";
 
