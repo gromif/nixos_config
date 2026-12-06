@@ -13,6 +13,9 @@
       crypto-drive-f UUID=d7107227-1e74-4854-84c8-2f2b37b6fc0f ${
         config.sops.secrets."luks/drive_f".path
       } nofail,noauto
+      crypto-drive-e UUID=0c5d8beb-43a1-4f93-8a6b-2a20ff4d0126 ${
+        config.sops.secrets."luks/drive_e".path
+      } nofail,noauto
       crypto-usb-a UUID=280aceb1-9123-460b-9535-1260dbfed1fc ${
         config.sops.secrets."luks/usb_a".path
       } nofail,noauto
