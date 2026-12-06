@@ -54,9 +54,9 @@ in
         size = 11;
       };
       autoThemeFiles = {
-        light = "adwaita_dark";
-        dark = "adwaita_dark";
-        noPreference = "GitHub_Light";
+        light = "Catppuccin-Frappe";
+        dark = "Catppuccin-Frappe";
+        noPreference = "Catppuccin-Latte";
       };
     };
   };
