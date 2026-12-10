@@ -12,9 +12,7 @@ in
     serverConfig = {
       LegalNotice.Accepted = true;
       Preferences = {
-        Application = {
-          FileLogger.Enabled = false;
-        };
+        FileLogger.Enabled = false;
         BitTorrent = {
           Session = {
             QueueingSystemEnabled = false;
