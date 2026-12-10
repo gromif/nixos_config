@@ -11,13 +11,15 @@ in
     enable = true;
     serverConfig = {
       LegalNotice.Accepted = true;
-      Preferences = {
+      Application = {
         FileLogger.Enabled = false;
-        BitTorrent = {
-          Session = {
-            QueueingSystemEnabled = false;
-          };
+      };
+      BitTorrent = {
+        Session = {
+          QueueingSystemEnabled = false;
         };
+      };
+      Preferences = {
         WebUI = {
           AuthSubnetWhitelistEnabled = true;
           AuthSubnetWhitelist = "10.10.0.1, 10.10.0.2";
