@@ -1,5 +1,3 @@
-# Services - qbittorrent
-
 { config, ... }:
 
 let
@@ -16,7 +14,9 @@ in
       };
       BitTorrent = {
         Session = {
+          AddExtensionToIncompleteFiles = true;
           QueueingSystemEnabled = false;
+          Preallocation = true;
         };
       };
       Preferences = {
