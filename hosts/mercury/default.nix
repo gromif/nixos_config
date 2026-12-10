@@ -63,6 +63,6 @@ with lib;
   # Hardware
   services = {
     fstrim.enable = lib.mkDefault false; # Pointless on HDDs
-    journald.storage = "volatile"; # Avoid unnecessary operations for HDDs
+    journald.settings.Journal.Storage = "volatile"; # Avoid unnecessary operations for HDDs
   };
 }
