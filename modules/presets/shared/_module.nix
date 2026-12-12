@@ -74,10 +74,15 @@ in
             duperemove
           ];
       };
-      programs.firefox.policies = {
-        # Disable WebRTC globally
-        MediaPeerConnection = {
-          enabled = false;
+      programs.firefox = {
+        preferences = {
+          "network.dns.native_https_query" = true; # force to use HTTPS/DNS instead of relying on normal network capability checks
+        };
+        policies = {
+          # Disable WebRTC globally
+          MediaPeerConnection = {
+            enabled = false;
+          };
         };
       };
     })
