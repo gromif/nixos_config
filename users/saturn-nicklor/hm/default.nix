@@ -72,6 +72,7 @@ in
     telegram-desktop
 
     # Media
+    epic-games-launcher
     spotify
     gimp3
     inkscape

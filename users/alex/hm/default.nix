@@ -88,6 +88,7 @@ in
     telegram-desktop
 
     # Media
+    epic-games-launcher
     gimp3
     inkscape
     libreoffice
