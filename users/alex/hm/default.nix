@@ -42,7 +42,7 @@ in
     services = {
       mpd = {
         enable = true;
-        musicDirectory = "/mnt/drive_e/Music";
+        musicDirectory = "/mnt/drive_a/Music";
       };
       screenshots-optimiser.enable = true;
       random-background.enable = true;
