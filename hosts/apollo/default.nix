@@ -62,7 +62,7 @@
     persistentTimer = true;
     configs = {
       drive_a_music = {
-        SUBVOLUME = "/mnt/drive_e/Music";
+        SUBVOLUME = "/mnt/drive_a/Music";
         ALLOW_USERS = [ "alex" ];
         TIMELINE_CREATE = true;
         TIMELINE_CLEANUP = true;
