@@ -31,6 +31,14 @@ let
       liquidctl --match "NZXT" set sync color starry-night "$_color"
     '';
   };
+  _script_off = pkgs.writeShellApplication {
+    name = "rgb-off";
+    inherit runtimeInputs;
+    text = ''
+      openrgb --noautoconnect --mode off       
+      liquidctl --match "NZXT" set sync color off
+    '';
+  };
 in
 {
   hardware.i2c.enable = true;
@@ -40,61 +48,119 @@ in
     "i2c-piix4"
   ];
 
-  systemd.services.rgb-random = {
-    description = "Picks and sets a random color to RGB devices";
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "${getExe _script_setRandom}";
+  systemd.services = {
+    rgb-random = {
+      description = "Picks and sets a random color to RGB devices";
+      wantedBy = [ "multi-user.target" ];
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = "${getExe _script_setRandom}";
 
-      WorkingDirectory = "/tmp";
-      ProtectSystem = "strict";
-      ProtectHome = "tmpfs";
-      ProtectProc = "invisible";
-      PrivateUsers = true;
-      ProtectKernelTunables = true;
-      ProtectKernelModules = true;
-      ProtectControlGroups = true;
-      ProtectClock = true;
-      ProtectKernelLogs = true;
-      ProtectHostname = "private";
-      RestrictSUIDSGID = true;
-      PrivateTmp = true;
-      PrivateNetwork = true;
-      LockPersonality = true;
-      SystemCallArchitectures = "native";
-      NoNewPrivileges = true;
-      CapabilityBoundingSet = [ "" ];
-      UMask = "0077";
-      ProcSubset = "pid";
-      MemoryDenyWriteExecute = true;
-      IPAddressDeny = "any";
-      IPAddressAllow = "localhost";
-      RestrictAddressFamilies = [
-        "AF_NETLINK"
-      ];
-      RestrictNamespaces = [
-        "~user"
-        "~pid"
-        "~net"
-        "~uts"
-        "~mnt"
-        "~ipc"
-        "~cgroup"
-      ];
-      RestrictRealtime = true;
-      SystemCallFilter = [
-        "~@clock"
-        "~@cpu-emulation"
-        "~@debug"
-        "~@module"
-        "~@mount"
-        "~@obsolete"
-        "~@privileged"
-        "~@raw-io"
-        "~@reboot"
-        "~@resources"
-      ];
+        WorkingDirectory = "/tmp";
+        ProtectSystem = "strict";
+        ProtectHome = "tmpfs";
+        ProtectProc = "invisible";
+        PrivateUsers = true;
+        ProtectKernelTunables = true;
+        ProtectKernelModules = true;
+        ProtectControlGroups = true;
+        ProtectClock = true;
+        ProtectKernelLogs = true;
+        ProtectHostname = "private";
+        RestrictSUIDSGID = true;
+        PrivateTmp = true;
+        PrivateNetwork = true;
+        LockPersonality = true;
+        SystemCallArchitectures = "native";
+        NoNewPrivileges = true;
+        CapabilityBoundingSet = [ "" ];
+        UMask = "0077";
+        ProcSubset = "pid";
+        MemoryDenyWriteExecute = true;
+        IPAddressDeny = "any";
+        IPAddressAllow = "localhost";
+        RestrictAddressFamilies = [
+          "AF_NETLINK"
+        ];
+        RestrictNamespaces = [
+          "~user"
+          "~pid"
+          "~net"
+          "~uts"
+          "~mnt"
+          "~ipc"
+          "~cgroup"
+        ];
+        RestrictRealtime = true;
+        SystemCallFilter = [
+          "~@clock"
+          "~@cpu-emulation"
+          "~@debug"
+          "~@module"
+          "~@mount"
+          "~@obsolete"
+          "~@privileged"
+          "~@raw-io"
+          "~@reboot"
+          "~@resources"
+        ];
+      };
+    };
+    rgb-off = {
+      description = "Turns off all RGB";
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = "${getExe _script_off}";
+
+        WorkingDirectory = "/tmp";
+        ProtectSystem = "strict";
+        ProtectHome = "tmpfs";
+        ProtectProc = "invisible";
+        PrivateUsers = true;
+        ProtectKernelTunables = true;
+        ProtectKernelModules = true;
+        ProtectControlGroups = true;
+        ProtectClock = true;
+        ProtectKernelLogs = true;
+        ProtectHostname = "private";
+        RestrictSUIDSGID = true;
+        PrivateTmp = true;
+        PrivateNetwork = true;
+        LockPersonality = true;
+        SystemCallArchitectures = "native";
+        NoNewPrivileges = true;
+        CapabilityBoundingSet = [ "" ];
+        UMask = "0077";
+        ProcSubset = "pid";
+        MemoryDenyWriteExecute = true;
+        IPAddressDeny = "any";
+        IPAddressAllow = "localhost";
+        RestrictAddressFamilies = [
+          "AF_NETLINK"
+        ];
+        RestrictNamespaces = [
+          "~user"
+          "~pid"
+          "~net"
+          "~uts"
+          "~mnt"
+          "~ipc"
+          "~cgroup"
+        ];
+        RestrictRealtime = true;
+        SystemCallFilter = [
+          "~@clock"
+          "~@cpu-emulation"
+          "~@debug"
+          "~@module"
+          "~@mount"
+          "~@obsolete"
+          "~@privileged"
+          "~@raw-io"
+          "~@reboot"
+          "~@resources"
+        ];
+      };
     };
   };
 }
