@@ -76,6 +76,9 @@ in
       };
       programs.firefox = {
         preferences = {
+          "network.trr.mode" = 2;
+          "network.trr.uri" = "https://wurzn.hagezi.org/dns-query";
+          "network.trr.custom_uri" = "https://wurzn.hagezi.org/dns-query";
           "network.dns.native_https_query" = true; # force to use HTTPS/DNS instead of relying on normal network capability checks
         };
         policies = {
