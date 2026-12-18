@@ -55,7 +55,7 @@ in
     (mkIf (cfg.graphics.vendor == "amd") {
       hardware.amdgpu.overdrive = {
         enable = true;
-        # ppfeaturemask = "0xffffffff";
+        ppfeaturemask = "0xfff7ffff"; # The default ppfeaturemask causes high GPU idle power usage (33W compared to 7W)
       };
     })
   ];
