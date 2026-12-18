@@ -22,6 +22,7 @@ in
         config = {
           font-name = "0xProto Nerd Font Mono";
           font-size = 24;
+          palette = "nord";
         };
       };
     })
