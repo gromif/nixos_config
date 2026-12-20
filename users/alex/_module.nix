@@ -22,7 +22,7 @@ in
       isNormalUser = true;
       description = id;
       home = "/home/${id}";
-      createHome = true;
+      impermanence.homeOnTmpfs = true;
       hashedPasswordFile = config.sops.secrets.user_root_passwordHash.path;
       extraGroups = [
         "nix"
@@ -30,6 +30,9 @@ in
         "wheel"
         "kvm"
       ];
+      games = {
+        minecraft.enable = true;
+      };
     };
 
     home-manager.users."${id}" = {

@@ -17,6 +17,11 @@ in
   };
 
   config = mkIf cfg.enable {
+    hmfiles.impermanence.directories = [
+      ".cache/euphonica"
+      ".config/euphonica"
+    ];
+
     home.packages = [ pkgs.euphonica ];
     dconf.settings = with lib.gvariant; {
       "${root}/client" = {

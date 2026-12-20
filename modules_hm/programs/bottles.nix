@@ -49,6 +49,7 @@ in
   };
 
   config = mkIf cfg.enable {
+    hmfiles.impermanence.directories = [ ".local/share/bottles" ];
     # Set up the package
     home.packages = with pkgs; [
       (bottles.override {

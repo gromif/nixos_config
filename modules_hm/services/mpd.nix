@@ -35,6 +35,7 @@ in
   };
 
   config = mkIf (cfg.enable) {
+    hmfiles.impermanence.directories = [ ".local/share/mpd" ];
     services.mpd = {
       enable = true;
       # musicDirectory = config.xdg.userDirs.music;

@@ -14,6 +14,15 @@ in
   imports = dconfConfigs;
 
   hmfiles = {
+    impermanence = {
+      enable = true;
+      directories = [
+        ".config/io.vinicius.ai" # OPAI
+        ".config/io.vinicius.opai" # OPAI
+        ".local/share/direnv"
+        ".local/share/io.vinicius.opai" # OPAI
+      ];
+    };
     gnome = {
       enable = true;
       appfolders = {
@@ -28,11 +37,19 @@ in
       };
     };
     programs = {
+      kitty.enable = true;
       artcraft-suite.enable = true;
       bottles.enable = true;
       euphonica.enable = true;
+      # Communication
+      telegram-desktop.enable = true;
+      # Media
+      gimp.enable = true;
+      smplayer.enable = true;
+      freetube.enable = true;
+      epic-store-launcher.enable = true;
       mangohud.enable = true;
-      megasync.enable = true;
+      # megasync.enable = true;
       gapless.enable = true;
       redroid.enable = true;
       scripts = {
@@ -54,46 +71,20 @@ in
     };
   };
 
-  programs = {
-    kitty = {
-      enable = true;
-      enableGitIntegration = true;
-      extraConfig = ''
-        scrollback_lines 20000
-      '';
-      font = {
-        name = "0xProto Nerd Font";
-        size = 12;
-      };
-      autoThemeFiles = {
-        light = "Catppuccin-Frappe";
-        dark = "Catppuccin-Frappe";
-        noPreference = "Catppuccin-Latte";
-      };
-    };
-  };
-
   home.packages = with pkgs; [
     # Terminal
     yt-dlp
     tldr
 
     # Misc
-    freetube
     blanket
     memorado
     # megasync
 
-    # Communication
-    telegram-desktop
-
     # Media
-    epic-games-launcher
-    gimp3
     inkscape
     libreoffice
     folio
-    smplayer
     mpv
 
     # Desktop
