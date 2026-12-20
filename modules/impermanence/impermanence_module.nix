@@ -29,14 +29,17 @@ in
 
   options.nixfiles.impermanence = {
     enable = mkEnableOption "enable the Impermanence module";
+    persistHome = mkEnableOption "Home folder persistence";
   };
 
   config = {
-    nixfiles.impermanence.enable = mkDefault true;
+    nixfiles.impermanence = {
+      enable = mkDefault true;
+      persistHome = mkDefault true;
+    };
 
     environment.persistence."${persistPath}" = mkIf (cfg.enable) {
       directories = [
-        "/home"
         "/etc/NetworkManager/system-connections" # Manual network configs
         {
           directory = "/etc/nixos";
@@ -66,7 +69,8 @@ in
           mode = "u=rwx,g=rx,o=";
         }
         "/var/tmp"
-      ];
+      ]
+      ++ optional cfg.persistHome "/home";
       files = [
         "/etc/machine-id"
         {
@@ -80,7 +84,7 @@ in
 
     # adjust `persist` mode at runtime
     boot.initrd.systemd.tmpfiles.settings."10-impermanence" = {
-      "${persistPath}".z.mode = "0750";
+      "${persistPath}".z.mode = "0705";
       "${persistPath}/var/lib/NetworkManager/NetworkManager.state".f.mode = "0644";
     };
 
