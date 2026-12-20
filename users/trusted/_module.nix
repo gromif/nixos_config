@@ -20,6 +20,7 @@ in
   };
   config = mkIf (elem id users) {
     users.users."${id}" = mkForce {
+      uid = 1005;
       isNormalUser = true;
       description = id;
       home = "/home/${id}";
