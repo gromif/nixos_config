@@ -47,12 +47,6 @@
       "trusted"
       "alex"
     ];
-    games = {
-      prism-launcher = {
-        enable = true;
-        users = [ "alex" ];
-      };
-    };
     virtualisation.libvirtd.members = [ "alex" ];
   };
 
