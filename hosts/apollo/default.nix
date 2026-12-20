@@ -23,6 +23,7 @@
 
   time.timeZone = "Europe/Berlin";
   nixfiles = {
+    impermanence.persistHome = false;
     preset = {
       shared.enable = true;
       desktop.enable = true;
