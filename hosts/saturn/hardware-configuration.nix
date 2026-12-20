@@ -37,7 +37,7 @@
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/3F75-C448";
+    device = "/dev/disk/by-id/nvme-NE-512_978113003116-part1";
     fsType = "vfat";
     options = [
       "nodev"
