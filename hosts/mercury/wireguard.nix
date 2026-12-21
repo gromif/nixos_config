@@ -81,6 +81,7 @@ in
           "10.10.0.4/32"
           "fd10:10:10::4/128"
         ];
+        PresharedKeyFile = config.sops.secrets."network/wireguard/preshared_saturn".path
       }
     ];
   };
