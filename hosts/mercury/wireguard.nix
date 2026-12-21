@@ -60,14 +60,15 @@ in
 
     wireguardPeers = [
       {
-        PublicKey = "T4VLoZHZVQj3Prk+gFo18veJ8K5o4oSmqkaAYnAcvTk=";
+        PublicKey = "T4VLoZHZVQj3Prk+gFo18veJ8K5o4oSmqkaAYnAcvTk="; # Apollo
         AllowedIPs = [
           "10.10.0.2/32"
           "fd10:10:10::2/128"
         ];
+        PresharedKeyFile = config.sops.secrets."network/wireguard/preshared_apollo".path;
       }
       {
-        PublicKey = "pABYs7dIc3WvM3XKmAVmlI4IJmjqJ1tdJoCOy5SiGEw=";
+        PublicKey = "pABYs7dIc3WvM3XKmAVmlI4IJmjqJ1tdJoCOy5SiGEw="; # Saturn
         AllowedIPs = [
           "10.10.0.3/32"
           "fd10:10:10::3/128"
