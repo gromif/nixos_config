@@ -73,6 +73,7 @@ in
           "10.10.0.3/32"
           "fd10:10:10::3/128"
         ];
+        PresharedKeyFile = config.sops.secrets."network/wireguard/preshared_saturn".path
       }
       {
         PublicKey = "gjJmCweHLgMddQGj2YS2TloAvBdxbADZdC53g28oNCE="; # Pixel 10
