@@ -41,7 +41,7 @@ with lib;
       "luks/sd_a" = { };
       "luks/sd_b" = { };
 
-      "users/root" = {
+      user_root_passwordHash = {
         neededForUsers = true;
         sopsFile = ./.users.yaml;
       };
