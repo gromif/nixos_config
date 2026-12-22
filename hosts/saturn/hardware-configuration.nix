@@ -61,15 +61,6 @@
   boot.initrd.luks.devices."luks-683a0bc9-46d3-46d4-9395-6f2d8ee487b6".device =
     "/dev/disk/by-uuid/683a0bc9-46d3-46d4-9395-6f2d8ee487b6";
 
-  fileSystems."/home" = {
-    device = "/dev/mapper/luks-683a0bc9-46d3-46d4-9395-6f2d8ee487b6";
-    fsType = "btrfs";
-    options = [
-      "subvol=nix"
-      "compress=zstd:1"
-    ];
-  };
-
   swapDevices = [ ];
 
   fileSystems."/mnt/drive_f" = {
