@@ -60,30 +60,35 @@
   fileSystems."/nix/state/etc" = {
     device = "/dev/mapper/crypto-apollo";
     fsType = "btrfs";
+    neededForBoot = true;
     options = [ "subvol=etc" ];
   };
 
   fileSystems."/nix/state/home/alex" = {
     device = "/dev/mapper/crypto-apollo";
     fsType = "btrfs";
+    neededForBoot = true;
     options = [ "subvol=home/alex" ];
   };
 
   fileSystems."/nix/state/root" = {
     device = "/dev/mapper/crypto-apollo";
     fsType = "btrfs";
+    neededForBoot = true;
     options = [ "subvol=root" ];
   };
 
   fileSystems."/nix/state/var" = {
     device = "/dev/mapper/crypto-apollo";
     fsType = "btrfs";
+    neededForBoot = true;
     options = [ "subvol=var" ];
   };
 
   fileSystems."/nix/state/var/log" = {
     device = "/dev/mapper/crypto-apollo";
     fsType = "btrfs";
+    neededForBoot = true;
     options = [ "subvol=var/log" ];
   };
 
