@@ -30,6 +30,11 @@ in
         "wheel"
         "kvm"
       ];
+      programs = {
+        # Media
+        epic-games-launcher.enable = true;
+        freetube.enable = true;
+      };
       games = {
         minecraft.enable = true;
       };

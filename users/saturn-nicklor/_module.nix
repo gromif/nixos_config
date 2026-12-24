@@ -30,6 +30,10 @@ in
         "nix"
         "kvm"
       ];
+      programs = {
+        # Media
+        epic-games-launcher.enable = true;
+      };
     };
 
     home-manager.users."${id}" = {

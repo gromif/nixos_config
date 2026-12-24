@@ -46,8 +46,6 @@ in
       # Media
       gimp.enable = true;
       smplayer.enable = true;
-      freetube.enable = true;
-      epic-store-launcher.enable = true;
       mangohud.enable = true;
       # megasync.enable = true;
       gapless.enable = true;
