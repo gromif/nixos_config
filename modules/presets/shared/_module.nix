@@ -67,6 +67,7 @@ in
             parallel
             psmisc # Set of small useful utilities that use the proc filesystem (such as fuser, killall and pstree)
             smartmontools # Tools for monitoring the health of hard drives
+            nvme-cli # NVM-Express user space tooling
           ]
           ++ optionals (_cfg.fs-utils.btrfs) [
             btrfs-progs
