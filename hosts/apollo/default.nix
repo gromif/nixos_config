@@ -32,7 +32,6 @@
       home-manager = true;
       stateVersion = "25.11";
     };
-    boot.kernel = lib.mkForce "latest";
     support = {
       hagezi-update.enable = true;
     };
