@@ -121,8 +121,11 @@
     ];
   };
 
-  boot.initrd.luks.devices."crypto-apollo".device =
-    "/dev/disk/by-id/nvme-eui.00000000000000000026b728413252b5-part2";
+  boot.initrd.luks.devices."crypto-apollo" = {
+    device = "/dev/disk/by-id/nvme-eui.00000000000000000026b728413252b5-part2";
+    bypassWorkqueues = true;
+    allowDiscards = true;
+  };
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
   # (the default) this is the recommended approach. When using systemd-networkd it's
